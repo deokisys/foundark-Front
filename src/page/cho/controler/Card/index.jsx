@@ -1,3 +1,4 @@
+import { getCardImage } from "../../../../assets/cho";
 import * as stylex from "@stylexjs/stylex";
 import { useState } from "react";
 import { attackArea } from "../../util";
@@ -52,7 +53,7 @@ export default function Card({ name, onClick, tier }) {
       onMouseMove={onMouseMove}
       onClick={onClick}
     >
-      <img src={`/${name}.png`} {...stylex.props(styles.size)} />
+      <img src={getCardImage(name)} {...stylex.props(styles.size)} />
       <span>
         {name} {tier ? tier : ""}
       </span>

@@ -1,5 +1,5 @@
 import ReactDom from "react-dom/client";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createHashRouter, RouterProvider } from "react-router-dom";
 //redux
 import store from './reducer'
 import { Provider } from 'react-redux'
@@ -9,7 +9,7 @@ import Harbrel from "./page/harbrel/index.jsx";
 import Ella from "./page/ella/index.jsx";
 import Cho from "./page/cho/index.jsx";
 
-const router = createBrowserRouter([
+const router = createHashRouter([
   {
     path: "/",
     element: <Layout />,

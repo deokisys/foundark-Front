@@ -1,3 +1,4 @@
+import { getCardImage } from "../../../../assets/cho";
 import * as stylex from "@stylexjs/stylex";
 
 const styles = stylex.create({
@@ -79,7 +80,7 @@ export default function CardList({ close, changeCard }) {
             {...stylex.props(styles.card)}
             onClick={(e) => selectCard(e, card)}
           >
-            <img src={`/${card}.png`} {...stylex.props(styles.imageSize)} />
+            <img src={getCardImage(card)} {...stylex.props(styles.imageSize)} />
             <span>{card}</span>
           </div>
         ))}
