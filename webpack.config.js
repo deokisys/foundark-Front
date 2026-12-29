@@ -3,7 +3,6 @@ const webpack = require("webpack");
 const HTMLWebpackPlugin = require("html-webpack-plugin");
 
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
-const FaviconsWebpackPlugin = require("favicons-webpack-plugin");
 
 const StylexPlugin = require('@stylexjs/webpack-plugin');
 
@@ -16,6 +15,7 @@ module.exports = {
   output: {
     path: path.resolve(__dirname, "dist"),
     filename: "js/bundle.js",
+    publicPath: "auto",
     clean: true,
   },
   //server 옵션
@@ -34,9 +34,7 @@ module.exports = {
     new MiniCssExtractPlugin({ filename: "css/style.css" }),
     new HTMLWebpackPlugin({
       template: "./public/index.html",
-    }),
-    new FaviconsWebpackPlugin({
-      logo: "./public/favicon.ico",
+      favicon: "./public/favicon.ico",
     }),
     //자동으로 import React from 'react'선언
     new webpack.ProvidePlugin({
@@ -71,20 +69,16 @@ module.exports = {
       {
         test: /\.scss$/,
         use: [
-          MiniCssExtractPlugin.loader,
+          { loader: MiniCssExtractPlugin.loader, options: { publicPath: "../" } },
           "css-loader", // translates CSS into CommonJS
-          "sass-loader", // compiles Sass to CSS, using Node Sass by default
+          { loader: "sass-loader", options: { implementation: require("sass") } },
         ],
         exclude: /node_modules/,
       },
       {
         test: /\.(png|jpe?g|gif|svg|webp)$/i,
-        loader: "file-loader",
-        options: {
-          publicPath: "",
-          // name: 'images/[name].[ext]',
-          name: "[name].[ext]?[hash]",
-        },
+        type: "asset/resource",
+        generator: { filename: "assets/[name].[contenthash][ext]" },
       },
     ],
   },

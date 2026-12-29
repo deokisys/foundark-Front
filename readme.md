@@ -11,7 +11,8 @@
 - 각스더
   - `게임 lostark의 원하는 각인에 맞게 최적의 악세사리를 찾아주는 서비스`
   - 원하는 악세사리의 각인을 맞추기위해 악세마다 각인과 특성을 계산하는 번거로움을 줄이기위해
-- [데모 사이트로 이동](http://loa.deokisys.site)
+- [GitHub Pages 배포 주소](https://deokisys.github.io/foundark-Front/)
+- 현재 정적 웹 메뉴: 파메계산기, 엘라어 생성기, 초월 도구. 기존 각인/경매장 조회 코드는 보관하고 있으며 서버 API는 Pages에서 제공하지 않는다.
 ---
 
 
@@ -32,28 +33,17 @@
 
 ## 설치
 
-### node 깔기
-- nvm이라는 node버젼 관리하는거 설치하기
-- [설치법](https://deokisys.github.io/%EC%9B%B9/2021/06/11/nodejs%EC%84%A4%EC%B9%98.html)
-- 버전 18.17.0
+### 설치 및 빌드 (Node.js 22)
 
-### 설치
-- npm으로 필요한 설치파일 설치
-```
-npm install
-``` 
-
-### 환경변수
-- env폴더 생성
-  - .development.env와 .production.env를 생성
-  - API의 IP를 추가해준다
-
-### 실행
-- webpack build하기
-```
+```sh
+npm ci --ignore-scripts
+npm run dev
 npm run build
 ```
-- 서버 실행
-```
-npm start
-```
+
+## GitHub Pages 배포
+
+- Settings → Pages → Build and deployment → Source에서 GitHub Actions를 선택한다.
+- master에 PR을 병합하면 dist 폴더를 Pages에 배포한다.
+- Hash Router를 사용하여 /foundark-Front/#/ella 등의 주소에서 새로고침할 수 있다.
+- 개인 서버로 배포하던 rsync와 서버용 환경변수는 Pages 배포에서 사용하지 않는다.

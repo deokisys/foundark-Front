@@ -1,5 +1,7 @@
+import ellaSprite from "../../../../assets/ella2-2.png";
+
 export default function EllaKey({imgPose,imgSize,scale}){
-    const url = 'https://kr.object.ncloudstorage.com/deokisys/image/ella2-2.png';
+    const url = ellaSprite;
     return <div className="ellaKey" style={{
         backgroundImage:`url('${url}')`,
         backgroundRepeat: "no-repeat",
